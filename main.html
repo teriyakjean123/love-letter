@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Letter For You</title>
+    <style>
+      /* Reset and page layout */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          #ffe6ec 0%,
+          #fff0f5 50%,
+          #fce4ec 100%
+        );
+        font-family: "Georgia", serif;
+        padding: 20px;
+        color: #4a3f35;
+      }
+
+      /* Love letter card */
+      .letter-card {
+        background: #ffffff;
+        max-width: 480px;
+        width: 100%;
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(216, 112, 147, 0.2);
+        text-align: center;
+        border: 2px solid #ffd1dc;
+        position: relative;
+        animation: fadeIn 1.2s ease-in-out;
+      }
+
+      /* Cute bear GIF container */
+      .bear-gif {
+        width: 180px;
+        height: auto;
+        border-radius: 15px;
+        margin-bottom: 20px;
+      }
+
+      /* Heading */
+      h1 {
+        font-size: 1.8rem;
+        color: #d65a7e;
+        margin-bottom: 18px;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+      }
+
+      /* Letter message */
+      .message {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #5c4b51;
+        margin-bottom: 25px;
+      }
+
+      .highlight {
+        color: #d65a7e;
+        font-weight: bold;
+        font-style: italic;
+      }
+
+      /* Divider */
+      .divider {
+        width: 60px;
+        height: 2px;
+        background-color: #ffb6c1;
+        margin: 0 auto 20px;
+        border-radius: 2px;
+      }
+
+      /* Signature */
+      .signature {
+        font-size: 1.1rem;
+        color: #8c6d78;
+        font-style: italic;
+      }
+
+      /* Subtle fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Simple pulsing heart */
+      .heart {
+        display: inline-block;
+        color: #e75480;
+        font-size: 1.3rem;
+        animation: heartbeat 1.4s infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="letter-card">
+      <!-- Replace the src below with your bear GIF filename or link -->
+      <img src="./Gif/bear.gif" alt="Cute bear GIF" class="bear-gif" />
+
+      <h1>For You <span class="heart">♥</span></h1>
+
+      <div class="divider"></div>
+
+      <p class="message">
+        I hope you'll appreciate the gift.<br />
+        No matter what happens, <span class="highlight">I'm here always.</span>
+      </p>
+
+      <p class="signature">
+        Always yours, Jun Ruhge
+        <!-- You can add your name right below if you want -->
+      </p>
+    </div>
+  </body>
+</html>
