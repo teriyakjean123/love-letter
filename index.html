@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A Letter For You</title>
+    <title>For You — A New Year Letter</title>
+    <!-- Elegant serif font from Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@200;300;400&display=swap"
+      rel="stylesheet"
+    />
     <style>
       /* Reset and page layout */
       * {
@@ -17,127 +22,532 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: linear-gradient(
-          135deg,
-          #ffe6ec 0%,
-          #fff0f5 50%,
-          #fce4ec 100%
+        background: radial-gradient(
+          ellipse at bottom,
+          #131b26 0%,
+          #0b1019 60%,
+          #05080d 100%
         );
-        font-family: "Georgia", serif;
-        padding: 20px;
-        color: #4a3f35;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        padding: 35px 20px;
+        color: #f3ede2;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Animated Moving Starfield Layers */
+      .starfield {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .stars-layer-1 {
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background-image:
+          radial-gradient(1.2px 1.2px at 15% 20%, #fff6dc, transparent),
+          radial-gradient(1px 1px at 30% 65%, #ffffff, transparent),
+          radial-gradient(1.5px 1.5px at 45% 15%, #ffe5b4, transparent),
+          radial-gradient(1.2px 1.2px at 60% 80%, #fff6dc, transparent),
+          radial-gradient(1.8px 1.8px at 75% 30%, #ffffff, transparent),
+          radial-gradient(1px 1px at 85% 55%, #ffe5b4, transparent),
+          radial-gradient(1.5px 1.5px at 10% 85%, #ffffff, transparent),
+          radial-gradient(1.2px 1.2px at 92% 18%, #fff6dc, transparent),
+          radial-gradient(1.4px 1.4px at 50% 48%, #ffe5b4, transparent),
+          radial-gradient(1.6px 1.6px at 22% 40%, #ffffff, transparent);
+        background-size: 50% 50%;
+        opacity: 0.65;
+        animation: driftSlow 45s linear infinite;
+      }
+
+      .stars-layer-2 {
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background-image:
+          radial-gradient(1.5px 1.5px at 25% 10%, #ffffff, transparent),
+          radial-gradient(1.2px 1.2px at 70% 35%, #fff5d0, transparent),
+          radial-gradient(1px 1px at 40% 75%, #ffffff, transparent),
+          radial-gradient(1.6px 1.6px at 85% 90%, #ffdca8, transparent),
+          radial-gradient(1.3px 1.3px at 55% 25%, #ffffff, transparent),
+          radial-gradient(1.1px 1.1px at 12% 52%, #ffeed0, transparent);
+        background-size: 40% 40%;
+        opacity: 0.45;
+        animation:
+          driftFaster 35s linear infinite,
+          twinkle 6s ease-in-out infinite alternate;
+      }
+
+      /* Subtle Shooting Stars */
+      .shooting-star {
+        position: absolute;
+        width: 100px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 230, 180, 0.8),
+          transparent
+        );
+        transform: rotate(-35deg);
+        animation: shoot 8s linear infinite;
+        opacity: 0;
+      }
+
+      .shooting-star:nth-child(3) {
+        top: 15%;
+        left: 20%;
+        animation-delay: 1s;
+      }
+
+      .shooting-star:nth-child(4) {
+        top: 25%;
+        left: 65%;
+        animation-delay: 5s;
+        animation-duration: 10s;
+      }
+
+      @keyframes driftSlow {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(3%, 4%);
+        }
+      }
+
+      @keyframes driftFaster {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(-4%, 3%);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      @keyframes shoot {
+        0% {
+          transform: translate(-100px, -100px) rotate(-35deg);
+          opacity: 0;
+        }
+        5% {
+          opacity: 0.7;
+        }
+        15% {
+          transform: translate(250px, 150px) rotate(-35deg);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(250px, 150px) rotate(-35deg);
+          opacity: 0;
+        }
       }
 
       /* Love letter card */
       .letter-card {
-        background: #ffffff;
-        max-width: 480px;
-        width: 100%;
-        padding: 40px 30px;
-        border-radius: 20px;
-        box-shadow: 0 15px 35px rgba(216, 112, 147, 0.2);
-        text-align: center;
-        border: 2px solid #ffd1dc;
         position: relative;
-        animation: fadeIn 1.2s ease-in-out;
+        z-index: 1;
+        background: rgba(16, 22, 34, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        max-width: 530px;
+        width: 100%;
+        padding: 45px 35px;
+        border-radius: 22px;
+        border: 1px solid rgba(226, 194, 134, 0.3);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.65),
+          0 0 30px rgba(226, 194, 134, 0.08);
+        text-align: center;
+        animation: cardEntrance 1.4s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      /* Cute bear GIF container */
-      .bear-gif {
-        width: 180px;
-        height: auto;
-        border-radius: 15px;
-        margin-bottom: 20px;
+      /* Top label */
+      .season-label {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: #d8b878;
+        margin-bottom: 18px;
+      }
+
+      /* Top Crescent Moon */
+      .moon-accent {
+        width: 145px;
+        height: 170px;
+        object-fit: cover;
+        object-position: top; /* trims bottom watermark */
+        margin: 0 auto 14px;
+        display: block;
+        mix-blend-mode: screen; /* removes black background */
+        animation: moonFloat 4.5s ease-in-out infinite;
+      }
+
+      @keyframes moonFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+          filter: drop-shadow(0 0 8px rgba(241, 203, 134, 0.35));
+        }
+        50% {
+          transform: translateY(-6px);
+          filter: drop-shadow(0 0 18px rgba(241, 203, 134, 0.65));
+        }
       }
 
       /* Heading */
       h1 {
-        font-size: 1.8rem;
-        color: #d65a7e;
-        margin-bottom: 18px;
-        font-weight: normal;
-        letter-spacing: 0.5px;
-      }
-
-      /* Letter message */
-      .message {
-        font-size: 1.15rem;
-        line-height: 1.8;
-        color: #5c4b51;
-        margin-bottom: 25px;
-      }
-
-      .highlight {
-        color: #d65a7e;
-        font-weight: bold;
-        font-style: italic;
+        font-size: 2.1rem;
+        color: #f8e5bf;
+        font-weight: 400;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
       }
 
       /* Divider */
       .divider {
-        width: 60px;
-        height: 2px;
-        background-color: #ffb6c1;
-        margin: 0 auto 20px;
-        border-radius: 2px;
+        width: 70px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #d8b878,
+          transparent
+        );
+        margin: 0 auto 24px;
+      }
+
+      /* Poetic intro and quote */
+      .poetry-section {
+        margin-bottom: 26px;
+        border-bottom: 1px solid rgba(226, 194, 134, 0.15);
+        padding-bottom: 26px;
+      }
+
+      .poetic-prelude {
+        font-size: 1.15rem;
+        font-style: italic;
+        color: #dfcfb2;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+
+      .quote {
+        font-size: 1.22rem;
+        line-height: 1.8;
+        font-style: italic;
+        color: #fce9c8;
+        position: relative;
+        padding: 0 10px;
+      }
+
+      /* Personal New Year message */
+      .message {
+        font-size: 1.16rem;
+        line-height: 1.85;
+        color: #dcd5c9;
+        margin-bottom: 20px;
+      }
+
+      .highlight {
+        color: #f1cb86;
+        font-weight: 600;
+        font-style: italic;
       }
 
       /* Signature */
       .signature {
-        font-size: 1.1rem;
-        color: #8c6d78;
+        font-size: 1.15rem;
+        color: #c8b08a;
         font-style: italic;
+        letter-spacing: 0.5px;
+        margin-top: 10px;
       }
 
-      /* Subtle fade-in animation */
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(15px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      /* Simple pulsing heart */
-      .heart {
+      /* Surprise Moon Button */
+      .moon-btn {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.08rem;
+        font-style: italic;
+        color: #f8e5bf;
+        background: rgba(216, 184, 120, 0.12);
+        border: 1px solid rgba(226, 194, 134, 0.45);
+        padding: 12px 24px;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 12px auto 22px;
         display: inline-block;
-        color: #e75480;
-        font-size: 1.3rem;
-        animation: heartbeat 1.4s infinite;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(226, 194, 134, 0.12);
       }
 
-      @keyframes heartbeat {
+      .moon-btn:hover {
+        background: rgba(216, 184, 120, 0.25);
+        transform: translateY(-2px);
+        box-shadow: 0 0 22px rgba(226, 194, 134, 0.35);
+      }
+
+      /* Fullscreen Plot-Twist Overlay */
+      .surprise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(0, 0, 0, 0.94);
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .surprise-overlay.show {
+        display: flex;
+        animation: flashIn 0.25s ease-out;
+      }
+
+      .wolf-img {
+        max-width: 90%;
+        max-height: 68vh;
+        border-radius: 14px;
+        box-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+        animation: dramaticZoom 0.65s cubic-bezier(0.17, 0.89, 0.32, 1.28)
+          forwards;
+      }
+
+      .wolf-caption {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        letter-spacing: 6px;
+        color: #fff;
+        margin-top: 20px;
+        text-transform: uppercase;
+        animation: shake 0.5s ease-in-out 0.2s;
+      }
+
+      .wolf-sub {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        font-style: italic;
+        color: #d8b878;
+        margin-top: 6px;
+      }
+
+      .close-btn {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #dcd5c9;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 8px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 22px;
+        transition: all 0.25s ease;
+      }
+
+      .close-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+
+      @keyframes flashIn {
+        0% {
+          background: rgba(255, 255, 255, 0.75);
+        }
+        100% {
+          background: rgba(0, 0, 0, 0.94);
+        }
+      }
+
+      @keyframes dramaticZoom {
+        0% {
+          transform: scale(0.15) rotate(-8deg);
+          opacity: 0;
+        }
+        70% {
+          transform: scale(1.08) rotate(2deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+
+      @keyframes shake {
         0%,
         100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-8px);
+        }
+        40% {
+          transform: translateX(8px);
+        }
+        60% {
+          transform: translateX(-6px);
+        }
+        80% {
+          transform: translateX(6px);
+        }
+      }
+
+      /* Subtle sparkle icon */
+      .star-icon {
+        display: inline-block;
+        color: #f1cb86;
+        font-size: 1.2rem;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.7;
           transform: scale(1);
         }
         50% {
-          transform: scale(1.2);
+          opacity: 1;
+          transform: scale(1.15);
+        }
+      }
+
+      @keyframes cardEntrance {
+        from {
+          opacity: 0;
+          transform: translateY(25px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .letter-card {
+          padding: 38px 24px;
+        }
+        h1 {
+          font-size: 1.85rem;
+        }
+        .quote {
+          font-size: 1.12rem;
+        }
+        .poetic-prelude {
+          font-size: 1.05rem;
+        }
+        .wolf-caption {
+          font-size: 1.1rem;
+          letter-spacing: 4px;
         }
       }
     </style>
   </head>
   <body>
-    <div class="letter-card">
-      <!-- Replace the src below with your bear GIF filename or link -->
-      <img src="./Gif/bear.gif" alt="Cute bear GIF" class="bear-gif" />
+    <!-- Animated background stars -->
+    <div class="starfield">
+      <div class="stars-layer-1"></div>
+      <div class="stars-layer-2"></div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+    </div>
 
-      <h1>For You <span class="heart">♥</span></h1>
+    <div class="letter-card">
+      <p class="season-label">A Letter for the New Year</p>
+
+      <img
+        src="./Gif/bear.gif"
+        alt="Glowing gold crescent moon"
+        class="moon-accent"
+      />
+
+      <h1>For You <span class="star-icon">✦</span></h1>
 
       <div class="divider"></div>
 
+      <div class="poetry-section">
+        <p class="poetic-prelude">
+          As a new year begins, the world turns to quiet wonders, wishing upon
+          the heavens for what matters most. And as the poets say:
+        </p>
+        <p class="quote">
+          “You have become the unspoken subject of thoughts I never intended to
+          entertain, the quiet inspiration behind emotions I once believed
+          myself incapable of expressing.”
+        </p>
+      </div>
+
       <p class="message">
-        I hope you'll appreciate the gift.<br />
-        No matter what happens, <span class="highlight">I'm here always.</span>
+        If the stars were to offer me their brilliance, I would still find
+        myself searching for you. You are the quiet warmth in every cold winter
+        night, and my favorite wonder of all.
       </p>
 
-      <p class="signature">
-        Always yours, Jun Ruhge
-        <!-- You can add your name right below if you want -->
+      <p class="message">
+        Thank you for being one of the best things that happened to me this
+        year, <span class="highlight">Thea</span>.<br />
+        I hope you'll appreciate the gift.<br />
+        No matter what this year or the next brings,
+        <span class="highlight">I'm here always.</span>
       </p>
+
+      <button class="moon-btn" onclick="openSurprise()">
+        I know you like the moon, so please click this button ✦
+      </button>
+
+      <p class="signature">Jun Ruhge</p>
     </div>
+
+    <!-- Dramatic Surprise Overlay -->
+    <div
+      class="surprise-overlay"
+      id="surpriseOverlay"
+      onclick="closeSurprise()"
+    >
+      <img
+        src="./Gif/fullmoon-moon.gif"
+        alt="Howling wolf under the full moon"
+        class="wolf-img"
+        onclick="event.stopPropagation()"
+      />
+      <p class="wolf-caption">AWOOOOOOO 🌕</p>
+      <p class="wolf-sub">(happy new year thea haha)</p>
+      <button class="close-btn" onclick="closeSurprise()">
+        Back to the letter
+      </button>
+    </div>
+
+    <script>
+      function openSurprise() {
+        document.getElementById("surpriseOverlay").classList.add("show");
+      }
+
+      function closeSurprise() {
+        document.getElementById("surpriseOverlay").classList.remove("show");
+      }
+    </script>
   </body>
 </html>
